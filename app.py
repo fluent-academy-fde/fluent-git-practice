@@ -1,4 +1,8 @@
-"""問い合わせの一覧を表示する。"""
+"""問い合わせの一覧を表示する。
+
+python3 app.py            すべて
+python3 app.py chat       チャットだけ（mail, phone も選べる）
+"""
 import csv
 import sys
 from pathlib import Path
@@ -16,9 +20,10 @@ def title(rows):
     return f"{HEADING}（{len(rows)}件）"
 
 
-def render(rows):
+def render(rows, channel=None):
+    shown = [row for row in rows if channel in (None, row["channel"])]
     lines = [title(rows)]
-    for row in rows:
+    for row in shown:
         lines.append(f"{row['received']}  {row['channel']:<5}  {row['subject']}")
 
     return "\n".join(lines)
@@ -26,4 +31,4 @@ def render(rows):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(render(load()))
+    print(render(load(), sys.argv[1] if len(sys.argv) > 1 else None))
