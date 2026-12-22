@@ -1,4 +1,4 @@
 {
   "timeout_seconds": 30,
-  "retries": 5
+  "retries": 3
 }
